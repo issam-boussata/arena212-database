@@ -30,33 +30,3 @@ DELETE FROM jeux  ;
 SELECT * FROM tournois ;
 SELECT Titre FROM jeux ;
 
-
---  et requêtes des niveaux 1 et 2.
-
---  niveaux 1
--- tous les joueurs
-SELECT * FROM joueurs ;
-
--- Pseudo et Ville pour chaque joueur
-SELECT Pseudo , Ville FROM joueurs ;
-
--- tous les ville san doublons
-SELECT DISTINCT Ville FROM joueurs  ;
-
-
--- Niveau 2 — Filtrer
-
--- les tournois à venir.
-SELECT * FROM tournois WHERE Statut = 'avenir' ;
-
--- les joueurs de Casablanca et de Rabat
-SELECT * FROM joueurs WHERE Ville IN ('Rabat' , 'Casablanca') ;
-
--- les tournois dont le prize pool dépasse 5 000 DH.
-SELECT * FROM tournois WHERE Prize_pool > 5000 ;
-
---  les tournois de décembre 2026
-SELECT * FROM tournois WHERE Date_tournoi >= '2026-12-01' AND Date_tournoi < '2027-01-01' ; 
-
--- les joueurs dont le pseudo contient « king ».
-SELECT * FROM joueurs WHERE Pseudo LIKE '%king%' ;
